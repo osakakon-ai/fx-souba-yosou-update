@@ -2,6 +2,7 @@ name: Publish staged FX APK
 
 on:
   push:
+    branches: [main]
     paths:
       - 'staging-fx-oanda/PUBLISH_READY'
 
@@ -36,7 +37,11 @@ jobs:
           vc=int(m["versionCode"])
           vn=str(m["versionName"])
           sha=str(m["sha256"]).lower()
-          if not re.fullmatch(r"2\.[0-9]+",vn): raise SystemExit("bad versionName")
+          is_test=re.fullmatch(r"2\.785-test\.([0-9]{6})",vn)
+          if not re.fullmatch(r"2\.[0-9]+",vn) and not is_test: raise SystemExit("bad versionName")
+          if is_test and int(is_test.group(1)) != vc: raise SystemExit("test version/code mismatch")
+          previous=json.load(open("latest.json",encoding="utf-8"))
+          if vc <= int(previous["versionCode"]): raise SystemExit("refusing non-upgrade publish")
           if vc < 200000: raise SystemExit("bad versionCode")
           if not re.fullmatch(r"[0-9a-f]{64}",sha): raise SystemExit("bad sha256")
           print(f"FX_VERSION_CODE={vc}")
@@ -48,7 +53,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -s staging-fx-oanda/artifact-url.txt ]; then
+          VERSIONED="FX-Souba-Yosou-${FX_VERSION_NAME}.apk"
+          if [ -s "$VERSIONED" ]; then
+            cp "$VERSIONED" /tmp/FX-Souba-Yosou.apk
+          elif [ -s staging-fx-oanda/artifact-url.txt ]; then
             URL="$(cat staging-fx-oanda/artifact-url.txt)"
             curl -fL --retry 4 --retry-delay 2 "$URL" -o /tmp/fx-artifact.zip
             rm -rf /tmp/fx-artifact
