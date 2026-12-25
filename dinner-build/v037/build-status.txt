@@ -1,2 +1,0 @@
-FAILED: Android build pipeline
-checkout=success java=success android=failure gradle=skipped compile=skipped
