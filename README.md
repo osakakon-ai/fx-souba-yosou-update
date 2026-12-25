@@ -1,14 +1,2 @@
-# FX相場予想 Update
-
-FX相場予想アプリの更新配布専用リポジトリです。
-
-更新用の配布物と、更新を担当する人向けの手順を掲載しています。
-
-- `latest.json` — 最新版のバージョン・SHA-256・APK取得先
-- `FX-Souba-Yosou.apk` — 固定署名済みの更新APK
-
-アプリ本体のソースコード、署名鍵、開発用データはこのリポジトリには置きません。
-
-## 更新を担当する方へ
-
-Dotsで更新作業を引き継ぐ場合は、[Android更新手順](ANDROID_RELEASE.md)を参照してください。
+# Music Map Android update channel
+Metadata-only personal music discovery prototype. No audio, user information, source code, or signing material in this branch.

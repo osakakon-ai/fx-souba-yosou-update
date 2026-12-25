@@ -1,6 +1,6 @@
 {
-  "versionCode": 200878,
-  "versionName": "2.785-test.200878",
-  "apkUrl": "https://raw.githubusercontent.com/osakakon-ai/fx-souba-yosou-update/main/FX-Souba-Yosou-2.785-test.200878.apk",
-  "sha256": "12673f590f6bed66ca3a52fc2ac946d844d6ba95a29a6a104849e445535c4c81"
+  "versionCode": 1,
+  "versionName": "0.1.0",
+  "apkUrl": "https://raw.githubusercontent.com/osakakon-ai/fx-souba-yosou-update/music-map-updates/MusicMap-0.1.0.apk",
+  "sha256": "f48a56a3c1b4d81a7377ce7ab05dffc22ce191d24e810788b482531d6b90e1cc"
 }
